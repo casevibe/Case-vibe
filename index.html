@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6f3">
+<title>Case Vibe Boutique | iPhone Accessories</title>
+<style>
+:root{--ink:#242321;--muted:#85817c;--cream:#f8f6f3;--white:#fff;--accent:#b98e83;--line:#eae5df}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
+button{font:inherit;cursor:pointer}
+header{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:2px;font-weight:bold}
+.logo small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:4px}
+nav{display:flex;gap:25px;font-size:13px}
+nav a{color:var(--ink);text-decoration:none}
+.actions{display:flex;gap:10px}
+.actions button,.lang{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:30px}
+.hero{margin:24px auto;max-width:1180px;min-height:390px;background:#e9dfd8;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
+.hero-copy{padding:65px 8%;align-self:center}
+.eyebrow{font-size:11px;letter-spacing:3px;color:#806b62}
+h1{font:clamp(36px,5vw,60px) Georgia,serif;line-height:1.1;margin:18px 0}
+.hero p{color:#655d57;line-height:1.8;max-width:390px;font-size:14px}
+.primary{background:var(--ink);color:white;border:0;padding:15px 23px;margin-top:16px;letter-spacing:1px;font-size:11px}
+.hero-art{display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#d8c7bd,#f3ece6)}
+.phone{width:150px;height:280px;border:7px solid #292827;border-radius:30px;background:linear-gradient(145deg,#f6d9d7,#b58f91);box-shadow:18px 22px 35px #786b6540;transform:rotate(9deg);position:relative}
+.phone:before{content:"";position:absolute;top:9px;left:9px;width:43px;height:43px;border-radius:13px;background:#292827}
+.phone:after{content:"CASE VIBE";position:absolute;top:52%;width:100%;text-align:center;font:13px Georgia;letter-spacing:2px;color:#fff}
+.section{max-width:1180px;margin:65px auto;padding:0 20px}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head span{font-size:10px;letter-spacing:3px;color:var(--accent)}
+h2{font:34px Georgia,serif;font-weight:normal;margin:10px 0}
+.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px 0}
+.filters button{background:transparent;border:1px solid #dcd5cf;border-radius:25px;padding:10px 16px;font-size:12px}
+.filters button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product{background:white;padding:10px 10px 17px}
+.product-art{height:220px;background:#eee8e2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-art:nth-child(odd){background:#eee7e4}
+.mini-phone{height:155px;width:82px;border:5px solid #333;border-radius:17px;background:linear-gradient(145deg,#e9c8c2,#c79c96);box-shadow:8px 12px 20px #7774;position:relative}
+.mini-phone:before{content:"";position:absolute;top:6px;left:6px;width:22px;height:22px;background:#292929;border-radius:7px}
+.product-info{padding:14px 4px 0}
+.product-info small{color:var(--muted);font-size:10px;letter-spacing:1px}
+.product-info h3{font-size:14px;font-weight:500;margin:8px 0}
+.price{font-size:14px;font-weight:bold}
+.add{width:100%;margin-top:12px;background:white;border:1px solid var(--ink);padding:10px;font-size:11px}
+.add:hover{background:var(--ink);color:white}
+.about{background:#eee7e1;padding:55px 20px;text-align:center}
+.about p{max-width:570px;margin:15px auto;line-height:1.9;color:#625b56;font-size:14px}
+footer{background:#252422;color:white;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+footer a{color:white}
+.cart-panel{position:fixed;right:15px;bottom:15px;background:#252422;color:white;padding:13px 18px;border-radius:30px;border:0;z-index:8}
+#count{background:#b98e83;padding:3px 7px;border-radius:20px;margin-left:5px}
+@media(max-width:700px){
+ header{padding:0 4%;height:65px}nav{display:none}
+ .hero{margin:12px;grid-template-columns:1fr;min-height:0}
+ .hero-copy{padding:38px 25px}
+ .hero-art{height:240px}
+ .phone{height:190px;width:105px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-art{height:170px}
+ .mini-phone{height:125px;width:68px}
+ .section{margin:45px auto}
+ h2{font-size:29px}
+}
+[dir="rtl"]{text-align:right}
+[dir="rtl"] .hero-copy{text-align:right}
+[dir="rtl"] .cart-panel{right:auto;left:15px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
+ <nav><a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a><a href="#shop" data-fr="Boutique" data-ar="المتجر">Boutique</a><a href="#about" data-fr="À propos" data-ar="من نحن">À propos</a></nav>
+ <div class="actions"><button class="lang" id="language">العربية</button></div>
+</header>
+
+<main id="home">
+<section class="hero">
+ <div class="hero-copy">
+  <div class="eyebrow" data-fr="YOUR STYLE. YOUR CASE." data-ar="أناقتك تبدأ من التفاصيل">YOUR STYLE. YOUR CASE.</div>
+  <h1 data-fr="A little detail.<br>A whole new vibe." data-ar="تفاصيل صغيرة،<br>أناقة مختلفة.">A little detail.<br>A whole new vibe.</h1>
+  <p data-fr="Discover our selection of stylish iPhone cases and accessories, chosen to match your everyday style." data-ar="اكتشفي تشكيلتنا من كوفرات وإكسسوارات الآيفون، المختارة لتكمّل أناقتك كل يوم.">Discover our selection of stylish iPhone cases and accessories, chosen to match your everyday style.</p>
+  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" data-fr="DISCOVER THE COLLECTION" data-ar="اكتشفي المجموعة">DISCOVER THE COLLECTION</button>
+ </div>
+ <div class="hero-art"><div class="phone"></div></div>
+</section>
+
+<section class="section" id="shop">
+ <div class="section-head"><span>CASE VIBE COLLECTION</span><h2 data-fr="Find your vibe" data-ar="اختاري ستايلك">Find your vibe</h2></div>
+ <div class="filters">
+  <button class="active" onclick="filterProducts('all',this)" data-fr="All" data-ar="الكل">All</button>
+  <button onclick="filterProducts('case',this)" data-fr="Cases" data-ar="كوفرات">Cases</button>
+  <button onclick="filterProducts('pouch',this)" data-fr="Pochettes" data-ar="بوكيتات">Pochettes</button>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<section class="about" id="about">
+ <span class="eyebrow">ABOUT CASE VIBE</span>
+ <h2 data-fr="Style in every detail." data-ar="الأناقة في كل تفصيلة.">Style in every detail.</h2>
+ <p data-fr="Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your iPhone." data-ar="Case Vibe مساحة لكل وحدة كتعبّر على ستايلها بالتفاصيل الصغيرة. اكتشفي إكسسوارات تضيف لمسة مميزة للآيفون ديالك.">Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your iPhone.</p>
+</section>
+</main>
+
+<footer>
+ <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
+ <div data-fr="Delivery available across Morocco" data-ar="التوصيل متوفر لجميع مدن المغرب">Delivery available across Morocco</div>
+ <div>Instagram: @case_vibe26</div>
+ <div>© 2026 Case Vibe Boutique</div>
+</footer>
+
+<button class="cart-panel" onclick="checkout()" data-fr="My order" data-ar="طلبي">My order <span id="count">0</span></button>
+
+<script>
+const products=[
+ {id:1,type:"case",name:"Pinterest Case",model:"iPhone 13",price:69},
+ {id:2,type:"case",name:"Elegant Case",model:"iPhone 14",price:69},
+ {id:3,type:"pouch",name:"Classic Pouch",model:"iPhone",price:69},
+ {id:4,type:"pouch",name:"Mirror Pouch",model:"iPhone",price:69}
+];
+let cart=[];
+let lang="fr";
+function render(list=products){
+ document.getElementById("products").innerHTML=list.map(p=>`
+ <article class="product">
+  <div class="product-art"><div class="mini-phone"></div></div>
+  <div class="product-info"><small>${p.model}</small><h3>${p.name}</h3><div class="price">${p.price} DH</div>
+  <button class="add" onclick="addToCart(${p.id})">${lang==="fr"?"AJOUTER À MA COMMANDE":"أضيفي إلى طلبي"}</button></div>
+ </article>`).join("");
+}
+function addToCart(id){cart.push(products.find(p=>p.id===id));document.getElementById("count").textContent=cart.length}
+function filterProducts(type,btn){
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
+ render(type==="all"?products:products.filter(p=>p.type===type));
+}
+function checkout(){
+ if(!cart.length){alert(lang==="fr"?"Ajoutez un produit à votre commande.":"زيدي منتج لطلبك أولاً.");return}
+ let message=lang==="fr"?"Bonjour Case Vibe, je souhaite commander :\n":"سلام Case Vibe، بغيت نطلب:\n";
+ cart.forEach(p=>message+=`- ${p.name} / ${p.model} / ${p.price} DH\n`);
+ message+=`Total: ${cart.reduce((s,p)=>s+p.price,0)} DH`;
+ const phone="212600000000";
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+document.getElementById("language").onclick=()=>{
+ lang=lang==="fr"?"ar":"fr";
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("language").textContent=lang==="fr"?"العربية":"Français";
+ document.querySelectorAll("[data-fr]").forEach(el=>el.innerHTML=el.dataset[lang]);
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ document.querySelector(".filters button").classList.add("active");
+ render();
+};
+render();
+</script>
+</body>
+</html>
