@@ -1,159 +1,213 @@
-
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f6f3">
-<title>Case Vibe Boutique | iPhone Accessories</title>
+<meta name="theme-color" content="#f8e9ee">
+<meta name="description" content="CASE VIBE BOUTIQUE — phone cases and accessories to match your style.">
+<title>CASE VIBE BOUTIQUE | Your style. Your case.</title>
 <style>
-:root{--ink:#242321;--muted:#85817c;--cream:#f8f6f3;--white:#fff;--accent:#b98e83;--line:#eae5df}
+:root{--ink:#33252b;--muted:#806d74;--pink:#f5dfe6;--pink2:#e9c3d0;--rose:#bd8297;--cream:#fff9f7;--white:#fff;--line:#f0e2e6;--dark:#33252b}
 *{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
-button{font:inherit;cursor:pointer}
-header{height:72px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.logo{font-family:Georgia,serif;font-size:23px;letter-spacing:2px;font-weight:bold}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:2px;font-weight:bold;white-space:nowrap}
 .logo small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:4px}
 nav{display:flex;gap:25px;font-size:13px}
 nav a{color:var(--ink);text-decoration:none}
-.actions{display:flex;gap:10px}
-.actions button,.lang{border:1px solid var(--line);background:white;padding:9px 12px;border-radius:30px}
-.hero{margin:24px auto;max-width:1180px;min-height:390px;background:#e9dfd8;display:grid;grid-template-columns:1.1fr .9fr;overflow:hidden}
-.hero-copy{padding:65px 8%;align-self:center}
-.eyebrow{font-size:11px;letter-spacing:3px;color:#806b62}
-h1{font:clamp(36px,5vw,60px) Georgia,serif;line-height:1.1;margin:18px 0}
-.hero p{color:#655d57;line-height:1.8;max-width:390px;font-size:14px}
-.primary{background:var(--ink);color:white;border:0;padding:15px 23px;margin-top:16px;letter-spacing:1px;font-size:11px}
-.hero-art{display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,#d8c7bd,#f3ece6)}
-.phone{width:150px;height:280px;border:7px solid #292827;border-radius:30px;background:linear-gradient(145deg,#f6d9d7,#b58f91);box-shadow:18px 22px 35px #786b6540;transform:rotate(9deg);position:relative}
-.phone:before{content:"";position:absolute;top:9px;left:9px;width:43px;height:43px;border-radius:13px;background:#292827}
-.phone:after{content:"CASE VIBE";position:absolute;top:52%;width:100%;text-align:center;font:13px Georgia;letter-spacing:2px;color:#fff}
-.section{max-width:1180px;margin:65px auto;padding:0 20px}
-.section-head{text-align:center;margin-bottom:30px}
-.section-head span{font-size:10px;letter-spacing:3px;color:var(--accent)}
-h2{font:34px Georgia,serif;font-weight:normal;margin:10px 0}
+.actions{display:flex;gap:8px}
+.pill{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:25px;color:var(--ink)}
+.hero{max-width:1200px;margin:25px auto;padding:0 18px}
+.hero-inner{background:var(--pink);display:grid;grid-template-columns:1.05fr .95fr;min-height:440px;overflow:hidden;border-radius:5px}
+.hero-copy{padding:68px 9%;align-self:center}
+.eyebrow{font-size:10px;letter-spacing:3px;color:#986b7b}
+h1{font:clamp(38px,5.5vw,65px) Georgia,serif;line-height:1.05;margin:18px 0;color:var(--ink)}
+.hero p{color:#725e66;line-height:1.8;max-width:420px;font-size:14px}
+.primary{background:var(--dark);color:white;border:0;padding:15px 23px;margin-top:15px;letter-spacing:1px;font-size:11px;border-radius:2px}
+.hero-art{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#fff7f8,#e9c3d0)}
+.phone{width:160px;height:295px;border:7px solid #302a2c;border-radius:31px;background:linear-gradient(145deg,#f9e7ed,#c98fa5);box-shadow:18px 22px 35px #786b6530;transform:rotate(9deg);position:relative}
+.phone:before{content:"";position:absolute;top:9px;left:9px;width:45px;height:45px;border-radius:13px;background:#302a2c}
+.phone:after{content:"CASE VIBE";position:absolute;top:54%;width:100%;text-align:center;font:13px Georgia;letter-spacing:2px;color:#fff}
+.section{max-width:1200px;margin:65px auto;padding:0 20px}
+.section-head{text-align:center;margin-bottom:28px}
+.section-head span{font-size:10px;letter-spacing:3px;color:var(--rose)}
+h2{font:36px Georgia,serif;font-weight:normal;margin:10px 0}
 .filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px 0}
-.filters button{background:transparent;border:1px solid #dcd5cf;border-radius:25px;padding:10px 16px;font-size:12px}
-.filters button.active{background:var(--ink);color:white;border-color:var(--ink)}
+.filters button{background:transparent;border:1px solid #e3cbd3;border-radius:25px;padding:10px 17px;font-size:12px;color:var(--ink)}
+.filters button.active{background:var(--dark);color:white;border-color:var(--dark)}
 .products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{background:white;padding:10px 10px 17px}
-.product-art{height:220px;background:#eee8e2;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.product-art:nth-child(odd){background:#eee7e4}
-.mini-phone{height:155px;width:82px;border:5px solid #333;border-radius:17px;background:linear-gradient(145deg,#e9c8c2,#c79c96);box-shadow:8px 12px 20px #7774;position:relative}
+.product{background:white;padding:10px 10px 17px;border:1px solid var(--line)}
+.product-art{height:220px;background:linear-gradient(145deg,#fff0f4,#f1dce4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-art.pouch{background:linear-gradient(145deg,#f9eee9,#ead3d7)}
+.mini-phone{height:155px;width:82px;border:5px solid #393034;border-radius:17px;background:linear-gradient(145deg,#f8dce5,#c98da3);box-shadow:8px 12px 20px #7773;position:relative}
 .mini-phone:before{content:"";position:absolute;top:6px;left:6px;width:22px;height:22px;background:#292929;border-radius:7px}
+.mini-phone:after{content:"CV";position:absolute;top:58%;width:100%;text-align:center;color:#fff;font:15px Georgia;letter-spacing:2px}
+.product-art.pouch .mini-phone{width:125px;height:115px;border-radius:22px;background:linear-gradient(145deg,#f2d5dc,#d4a4b2);transform:rotate(-7deg)}
 .product-info{padding:14px 4px 0}
 .product-info small{color:var(--muted);font-size:10px;letter-spacing:1px}
 .product-info h3{font-size:14px;font-weight:500;margin:8px 0}
 .price{font-size:14px;font-weight:bold}
-.add{width:100%;margin-top:12px;background:white;border:1px solid var(--ink);padding:10px;font-size:11px}
+.add{width:100%;margin-top:12px;background:white;border:1px solid var(--ink);padding:10px;font-size:11px;color:var(--ink)}
 .add:hover{background:var(--ink);color:white}
-.about{background:#eee7e1;padding:55px 20px;text-align:center}
-.about p{max-width:570px;margin:15px auto;line-height:1.9;color:#625b56;font-size:14px}
-footer{background:#252422;color:white;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
+.about{background:#f7e8ed;padding:55px 20px;text-align:center}
+.about p{max-width:590px;margin:15px auto;line-height:1.9;color:#725e66;font-size:14px}
+footer{background:#33252b;color:white;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
 footer a{color:white}
-.cart-panel{position:fixed;right:15px;bottom:15px;background:#252422;color:white;padding:13px 18px;border-radius:30px;border:0;z-index:8}
-#count{background:#b98e83;padding:3px 7px;border-radius:20px;margin-left:5px}
-@media(max-width:700px){
- header{padding:0 4%;height:65px}nav{display:none}
- .hero{margin:12px;grid-template-columns:1fr;min-height:0}
- .hero-copy{padding:38px 25px}
- .hero-art{height:240px}
- .phone{height:190px;width:105px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- .product-art{height:170px}
- .mini-phone{height:125px;width:68px}
- .section{margin:45px auto}
- h2{font-size:29px}
-}
+.cart-fab{position:fixed;right:16px;bottom:16px;background:var(--dark);color:white;padding:14px 19px;border-radius:28px;border:0;z-index:12;box-shadow:0 5px 20px #33252b30}
+#count{background:var(--rose);padding:3px 7px;border-radius:20px;margin-left:5px}
+.overlay{position:fixed;inset:0;background:#1c121899;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}
+.overlay.open{display:flex}
+.modal{background:#fffaf9;width:min(570px,100%);max-height:90vh;overflow:auto;padding:25px;border-radius:8px;box-shadow:0 15px 50px #0003}
+.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.modal h2{font-size:28px;margin:0 0 15px}
+.close{border:0;background:transparent;font-size:26px;color:var(--ink)}
+.cart-lines{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:15px 0}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px}
+.remove{border:0;background:none;color:#a34f6c;text-decoration:underline;font-size:12px}
+.total{display:flex;justify-content:space-between;font-weight:bold;padding:10px 0}
+form{display:grid;gap:11px}
+label{font-size:12px;color:var(--muted);display:grid;gap:6px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #e7d7dd;border-radius:4px;background:white;color:var(--ink)}
+textarea{min-height:75px;resize:vertical}
+.payment-note{font-size:12px;line-height:1.6;background:#f8e9ee;padding:12px;border-radius:4px;color:#725e66}
+.submit{background:var(--dark);color:white;border:0;padding:14px;border-radius:3px}
+.small-note{font-size:11px;color:var(--muted);line-height:1.6}
 [dir="rtl"]{text-align:right}
+[dir="rtl"] header{direction:rtl}
 [dir="rtl"] .hero-copy{text-align:right}
-[dir="rtl"] .cart-panel{right:auto;left:15px}
+[dir="rtl"] .cart-fab{right:auto;left:16px}
+[dir="rtl"] .cart-line,[dir="rtl"] .total{direction:rtl}
+@media(max-width:760px){
+ header{padding:0 4%;height:66px}nav{display:none}.logo{font-size:19px}
+ .hero-inner{grid-template-columns:1fr;min-height:0}.hero-copy{padding:42px 27px}.hero-art{height:240px}.phone{height:190px;width:105px}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:170px}.mini-phone{height:125px;width:68px}
+ .section{margin:45px auto}h2{font-size:30px}footer{padding-bottom:85px}
+}
 </style>
 </head>
 <body>
 <header>
  <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
- <nav><a href="#home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a><a href="#shop" data-fr="Boutique" data-ar="المتجر">Boutique</a><a href="#about" data-fr="À propos" data-ar="من نحن">À propos</a></nav>
- <div class="actions"><button class="lang" id="language">العربية</button></div>
+ <nav><a href="#home" data-en="Home" data-ar="الرئيسية">Home</a><a href="#shop" data-en="Shop" data-ar="المتجر">Shop</a><a href="#about" data-en="About" data-ar="من نحن">About</a></nav>
+ <div class="actions"><button class="pill" id="language" type="button">العربية</button></div>
 </header>
-
 <main id="home">
-<section class="hero">
+<section class="hero"><div class="hero-inner">
  <div class="hero-copy">
-  <div class="eyebrow" data-fr="YOUR STYLE. YOUR CASE." data-ar="أناقتك تبدأ من التفاصيل">YOUR STYLE. YOUR CASE.</div>
-  <h1 data-fr="A little detail.<br>A whole new vibe." data-ar="تفاصيل صغيرة،<br>أناقة مختلفة.">A little detail.<br>A whole new vibe.</h1>
-  <p data-fr="Discover our selection of stylish iPhone cases and accessories, chosen to match your everyday style." data-ar="اكتشفي تشكيلتنا من كوفرات وإكسسوارات الآيفون، المختارة لتكمّل أناقتك كل يوم.">Discover our selection of stylish iPhone cases and accessories, chosen to match your everyday style.</p>
-  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" data-fr="DISCOVER THE COLLECTION" data-ar="اكتشفي المجموعة">DISCOVER THE COLLECTION</button>
- </div>
- <div class="hero-art"><div class="phone"></div></div>
-</section>
-
+  <div class="eyebrow" data-en="YOUR STYLE. YOUR CASE." data-ar="أناقتك تبدأ من التفاصيل">YOUR STYLE. YOUR CASE.</div>
+  <h1 data-en="A little detail.<br>A whole new vibe." data-ar="تفاصيل صغيرة،<br>أناقة مختلفة.">A little detail.<br>A whole new vibe.</h1>
+  <p data-en="Discover phone cases and accessories chosen to match your everyday style." data-ar="اكتشفي تشكيلتنا من كوفرات وإكسسوارات الهاتف، المختارة لتكمّل أناقتك كل يوم.">Discover phone cases and accessories chosen to match your everyday style.</p>
+  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" data-en="SHOP THE COLLECTION" data-ar="اكتشفي المجموعة">SHOP THE COLLECTION</button>
+ </div><div class="hero-art"><div class="phone"></div></div>
+</div></section>
 <section class="section" id="shop">
- <div class="section-head"><span>CASE VIBE COLLECTION</span><h2 data-fr="Find your vibe" data-ar="اختاري ستايلك">Find your vibe</h2></div>
+ <div class="section-head"><span>CASE VIBE COLLECTION</span><h2 data-en="Find your vibe" data-ar="اختاري ستايلك">Find your vibe</h2></div>
  <div class="filters">
-  <button class="active" onclick="filterProducts('all',this)" data-fr="All" data-ar="الكل">All</button>
-  <button onclick="filterProducts('case',this)" data-fr="Cases" data-ar="كوفرات">Cases</button>
-  <button onclick="filterProducts('pouch',this)" data-fr="Pochettes" data-ar="بوكيتات">Pochettes</button>
+  <button class="active" onclick="filterProducts('all',this)" data-en="All" data-ar="الكل">All</button>
+  <button onclick="filterProducts('case',this)" data-en="Phone cases" data-ar="كوفرات">Phone cases</button>
+  <button onclick="filterProducts('pouch',this)" data-en="Pouches" data-ar="بوكيتات">Pouches</button>
  </div>
  <div class="products" id="products"></div>
 </section>
-
 <section class="about" id="about">
  <span class="eyebrow">ABOUT CASE VIBE</span>
- <h2 data-fr="Style in every detail." data-ar="الأناقة في كل تفصيلة.">Style in every detail.</h2>
- <p data-fr="Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your iPhone." data-ar="Case Vibe مساحة لكل وحدة كتعبّر على ستايلها بالتفاصيل الصغيرة. اكتشفي إكسسوارات تضيف لمسة مميزة للآيفون ديالك.">Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your iPhone.</p>
+ <h2 data-en="Style in every detail." data-ar="الأناقة في كل تفصيلة.">Style in every detail.</h2>
+ <p data-en="Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your phone." data-ar="Case Vibe مساحة للتعبير عن ستايلك بالتفاصيل الصغيرة. اكتشفي إكسسوارات تضيف لمسة مميزة لهاتفك.">Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your phone.</p>
 </section>
 </main>
-
 <footer>
  <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
- <div data-fr="Delivery available across Morocco" data-ar="التوصيل متوفر لجميع مدن المغرب">Delivery available across Morocco</div>
+ <div data-en="Delivery across Morocco" data-ar="التوصيل متوفر لجميع مدن المغرب">Delivery across Morocco</div>
  <div>Instagram: @case_vibe26</div>
  <div>© 2026 Case Vibe Boutique</div>
 </footer>
+<button class="cart-fab" onclick="openCart()" data-en="My bag" data-ar="سلتي">My bag <span id="count">0</span></button>
 
-<button class="cart-panel" onclick="checkout()" data-fr="My order" data-ar="طلبي">My order <span id="count">0</span></button>
-
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+ <div class="modal">
+  <div class="modal-head"><h2 id="cartTitle" data-en="Your order" data-ar="طلبك">Your order</h2><button class="close" onclick="closeCart()" aria-label="Close">×</button></div>
+  <div id="cartLines" class="cart-lines"></div>
+  <div class="total"><span data-en="Total" data-ar="المجموع">Total</span><span id="cartTotal">0 MAD</span></div>
+  <form id="orderForm">
+   <label><span data-en="Full name" data-ar="الاسم الكامل">Full name</span><input name="customer" required autocomplete="name"></label>
+   <label><span data-en="Phone number" data-ar="رقم الهاتف">Phone number</span><input name="phone" required type="tel" autocomplete="tel"></label>
+   <label><span data-en="City" data-ar="المدينة">City</span><input name="city" required autocomplete="address-level2"></label>
+   <label><span data-en="Delivery address" data-ar="عنوان التوصيل">Delivery address</span><textarea name="address" required autocomplete="street-address"></textarea></label>
+   <label><span data-en="Payment method" data-ar="طريقة الأداء">Payment method</span>
+    <select name="payment" id="payment" required>
+     <option value="cod" data-en="Cash on delivery" data-ar="الدفع عند الاستلام">Cash on delivery</option>
+     <option value="bank" data-en="Bank transfer" data-ar="تحويل بنكي">Bank transfer</option>
+    </select>
+   </label>
+   <div id="bankNote" class="payment-note" hidden data-en="For bank transfer, please contact us on WhatsApp to receive the bank details and confirm your order. Your order is not confirmed until the transfer is verified." data-ar="بالنسبة للتحويل البنكي، تواصلي معنا عبر واتساب للحصول على معلومات الحساب وتأكيد الطلب. لا يتم تأكيد الطلب حتى التحقق من التحويل.">For bank transfer, please contact us on WhatsApp to receive the bank details and confirm your order.</div>
+   <button class="submit" type="submit" data-en="Send order on WhatsApp" data-ar="إرسال الطلب عبر واتساب">Send order on WhatsApp</button>
+   <div class="small-note" data-en="Your order details will be sent to CASE VIBE on WhatsApp. No online card payment is collected on this website." data-ar="سيتم إرسال تفاصيل طلبك إلى CASE VIBE عبر واتساب. لا تتم معالجة أداء بالبطاقة البنكية داخل هذا الموقع.">Your order details will be sent to CASE VIBE on WhatsApp.</div>
+  </form>
+ </div>
+</div>
 <script>
+const WHATSAPP_NUMBER="212718657462";
 const products=[
  {id:1,type:"case",name:"Pinterest Case",model:"iPhone 13",price:69},
  {id:2,type:"case",name:"Elegant Case",model:"iPhone 14",price:69},
- {id:3,type:"pouch",name:"Classic Pouch",model:"iPhone",price:69},
- {id:4,type:"pouch",name:"Mirror Pouch",model:"iPhone",price:69}
+ {id:3,type:"pouch",name:"Classic Pouch",model:"Universal",price:69},
+ {id:4,type:"pouch",name:"Mirror Pouch",model:"Universal",price:69}
 ];
-let cart=[];
-let lang="fr";
+let cart=[],lang="en";
+const t=(en,ar)=>lang==="ar"?ar:en;
+function money(n){return `${n} MAD`}
 function render(list=products){
  document.getElementById("products").innerHTML=list.map(p=>`
- <article class="product">
-  <div class="product-art"><div class="mini-phone"></div></div>
-  <div class="product-info"><small>${p.model}</small><h3>${p.name}</h3><div class="price">${p.price} DH</div>
-  <button class="add" onclick="addToCart(${p.id})">${lang==="fr"?"AJOUTER À MA COMMANDE":"أضيفي إلى طلبي"}</button></div>
- </article>`).join("");
+ <article class="product"><div class="product-art ${p.type}"><div class="mini-phone"></div></div>
+ <div class="product-info"><small>${p.model}</small><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
+ <button class="add" onclick="addToCart(${p.id})">${t("ADD TO BAG","أضيفي إلى السلة")}</button></div></article>`).join("");
 }
 function addToCart(id){cart.push(products.find(p=>p.id===id));document.getElementById("count").textContent=cart.length}
 function filterProducts(type,btn){
  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
  render(type==="all"?products:products.filter(p=>p.type===type));
 }
-function checkout(){
- if(!cart.length){alert(lang==="fr"?"Ajoutez un produit à votre commande.":"زيدي منتج لطلبك أولاً.");return}
- let message=lang==="fr"?"Bonjour Case Vibe, je souhaite commander :\n":"سلام Case Vibe، بغيت نطلب:\n";
- cart.forEach(p=>message+=`- ${p.name} / ${p.model} / ${p.price} DH\n`);
- message+=`Total: ${cart.reduce((s,p)=>s+p.price,0)} DH`;
- const phone="212600000000";
- window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+function openCart(){drawCart();document.getElementById("cartOverlay").classList.add("open")}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
+function drawCart(){
+ const box=document.getElementById("cartLines");
+ if(!cart.length){box.textContent=t("Your bag is empty.","السلة فارغة.");}
+ else{box.innerHTML=cart.map((p,i)=>`<div class="cart-line"><span>${p.name} — ${p.model} — ${money(p.price)}</span><button class="remove" onclick="removeItem(${i})">${t("Remove","حذف")}</button></div>`).join("")}
+ document.getElementById("cartTotal").textContent=money(cart.reduce((s,p)=>s+p.price,0));
 }
-document.getElementById("language").onclick=()=>{
- lang=lang==="fr"?"ar":"fr";
- document.documentElement.lang=lang;
- document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("language").textContent=lang==="fr"?"العربية":"Français";
- document.querySelectorAll("[data-fr]").forEach(el=>el.innerHTML=el.dataset[lang]);
+function removeItem(i){cart.splice(i,1);document.getElementById("count").textContent=cart.length;drawCart()}
+document.getElementById("payment").addEventListener("change",e=>{document.getElementById("bankNote").hidden=e.target.value!=="bank"});
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ if(!cart.length){alert(t("Your bag is empty. Add a product first.","السلة فارغة. أضيفي منتجاً أولاً."));return}
+ const f=new FormData(e.target);
+ const lines=cart.map(p=>`- ${p.name} / ${p.model} / ${money(p.price)}`).join("\n");
+ const payment=f.get("payment")==="bank"?t("Bank transfer (please send bank details)","تحويل بنكي (يرجى إرسال معلومات الحساب)"):t("Cash on delivery","الدفع عند الاستلام");
+ const msg=[
+  t("Hello CASE VIBE, I would like to place an order:","سلام CASE VIBE، بغيت نأكد هاد الطلب:"),
+  lines,
+  `${t("Total","المجموع")}: ${money(cart.reduce((s,p)=>s+p.price,0))}`,
+  `${t("Name","الاسم")}: ${f.get("customer")}`,
+  `${t("Phone","الهاتف")}: ${f.get("phone")}`,
+  `${t("City","المدينة")}: ${f.get("city")}`,
+  `${t("Address","العنوان")}: ${f.get("address")}`,
+  `${t("Payment","الأداء")}: ${payment}`
+ ].join("\n");
+ window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
+});
+document.getElementById("language").addEventListener("click",()=>{
+ lang=lang==="en"?"ar":"en";
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("language").textContent=lang==="en"?"العربية":"English";
+ document.querySelectorAll("[data-en]").forEach(el=>{el.innerHTML=el.dataset[lang]});
  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
  document.querySelector(".filters button").classList.add("active");
  render();
-};
+});
+document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")closeCart()});
 render();
 </script>
 </body>
