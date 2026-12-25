@@ -1,229 +1,44 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8e9ee">
-<meta name="description" content="CASE VIBE BOUTIQUE — phone cases and accessories to match your style.">
-<title>CASE VIBE BOUTIQUE | Your style. Your case.</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4eee5"><meta name="description" content="CASE VIBE — boutique de coques et accessoires pour téléphone.">
+<title>CASE VIBE BOUTIQUE</title>
 <style>
-:root{--ink:#33252b;--muted:#806d74;--pink:#f5dfe6;--pink2:#e9c3d0;--rose:#bd8297;--cream:#fff9f7;--white:#fff;--line:#f0e2e6;--dark:#33252b}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer}
-header{height:76px;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
-.logo{font-family:Georgia,serif;font-size:22px;letter-spacing:2px;font-weight:bold;white-space:nowrap}
-.logo small{display:block;font:9px Arial;letter-spacing:4px;text-align:center;margin-top:4px}
-nav{display:flex;gap:25px;font-size:13px}
-nav a{color:var(--ink);text-decoration:none}
-.actions{display:flex;gap:8px}
-.pill{border:1px solid var(--line);background:#fff;padding:9px 13px;border-radius:25px;color:var(--ink)}
-.hero{max-width:1200px;margin:25px auto;padding:0 18px}
-.hero-inner{background:var(--pink);display:grid;grid-template-columns:1.05fr .95fr;min-height:440px;overflow:hidden;border-radius:5px}
-.hero-copy{padding:68px 9%;align-self:center}
-.eyebrow{font-size:10px;letter-spacing:3px;color:#986b7b}
-h1{font:clamp(38px,5.5vw,65px) Georgia,serif;line-height:1.05;margin:18px 0;color:var(--ink)}
-.hero p{color:#725e66;line-height:1.8;max-width:420px;font-size:14px}
-.primary{background:var(--dark);color:white;border:0;padding:15px 23px;margin-top:15px;letter-spacing:1px;font-size:11px;border-radius:2px}
-.hero-art{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 45%,#fff7f8,#e9c3d0)}
-.phone{width:160px;height:295px;border:7px solid #302a2c;border-radius:31px;background:linear-gradient(145deg,#f9e7ed,#c98fa5);box-shadow:18px 22px 35px #786b6530;transform:rotate(9deg);position:relative}
-.phone:before{content:"";position:absolute;top:9px;left:9px;width:45px;height:45px;border-radius:13px;background:#302a2c}
-.phone:after{content:"CASE VIBE";position:absolute;top:54%;width:100%;text-align:center;font:13px Georgia;letter-spacing:2px;color:#fff}
-.section{max-width:1200px;margin:65px auto;padding:0 20px}
-.section-head{text-align:center;margin-bottom:28px}
-.section-head span{font-size:10px;letter-spacing:3px;color:var(--rose)}
-h2{font:36px Georgia,serif;font-weight:normal;margin:10px 0}
-.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:25px 0}
-.filters button{background:transparent;border:1px solid #e3cbd3;border-radius:25px;padding:10px 17px;font-size:12px;color:var(--ink)}
-.filters button.active{background:var(--dark);color:white;border-color:var(--dark)}
-.products{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.product{background:white;padding:10px 10px 17px;border:1px solid var(--line)}
-.product-art{height:220px;background:linear-gradient(145deg,#fff0f4,#f1dce4);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
-.product-art.pouch{background:linear-gradient(145deg,#f9eee9,#ead3d7)}
-.mini-phone{height:155px;width:82px;border:5px solid #393034;border-radius:17px;background:linear-gradient(145deg,#f8dce5,#c98da3);box-shadow:8px 12px 20px #7773;position:relative}
-.mini-phone:before{content:"";position:absolute;top:6px;left:6px;width:22px;height:22px;background:#292929;border-radius:7px}
-.mini-phone:after{content:"CV";position:absolute;top:58%;width:100%;text-align:center;color:#fff;font:15px Georgia;letter-spacing:2px}
-.product-art.pouch .mini-phone{width:125px;height:115px;border-radius:22px;background:linear-gradient(145deg,#f2d5dc,#d4a4b2);transform:rotate(-7deg)}
-.product-info{padding:14px 4px 0}
-.product-info small{color:var(--muted);font-size:10px;letter-spacing:1px}
-.product-info h3{font-size:14px;font-weight:500;margin:8px 0}
-.price{font-size:14px;font-weight:bold}
-.add{width:100%;margin-top:12px;background:white;border:1px solid var(--ink);padding:10px;font-size:11px;color:var(--ink)}
-.add:hover{background:var(--ink);color:white}
-.about{background:#f7e8ed;padding:55px 20px;text-align:center}
-.about p{max-width:590px;margin:15px auto;line-height:1.9;color:#725e66;font-size:14px}
-footer{background:#33252b;color:white;padding:35px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}
-footer a{color:white}
-.cart-fab{position:fixed;right:16px;bottom:16px;background:var(--dark);color:white;padding:14px 19px;border-radius:28px;border:0;z-index:12;box-shadow:0 5px 20px #33252b30}
-#count{background:var(--rose);padding:3px 7px;border-radius:20px;margin-left:5px}
-.overlay{position:fixed;inset:0;background:#1c121899;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}
-.overlay.open{display:flex}
-.modal{background:#fffaf9;width:min(570px,100%);max-height:90vh;overflow:auto;padding:25px;border-radius:8px;box-shadow:0 15px 50px #0003}
-.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.modal h2{font-size:28px;margin:0 0 15px}
-.close{border:0;background:transparent;font-size:26px;color:var(--ink)}
-.cart-lines{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:15px 0}
-.cart-line{display:flex;justify-content:space-between;gap:10px;padding:7px 0;font-size:13px}
-.remove{border:0;background:none;color:#a34f6c;text-decoration:underline;font-size:12px}
-.total{display:flex;justify-content:space-between;font-weight:bold;padding:10px 0}
-form{display:grid;gap:11px}
-label{font-size:12px;color:var(--muted);display:grid;gap:6px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #e7d7dd;border-radius:4px;background:white;color:var(--ink)}
-textarea{min-height:75px;resize:vertical}
-.payment-note{font-size:12px;line-height:1.6;background:#f8e9ee;padding:12px;border-radius:4px;color:#725e66}
-.submit{background:var(--dark);color:white;border:0;padding:14px;border-radius:3px}
-.small-note{font-size:11px;color:var(--muted);line-height:1.6}
-[dir="rtl"]{text-align:right}
-[dir="rtl"] header{direction:rtl}
-[dir="rtl"] .hero-copy{text-align:right}
-[dir="rtl"] .cart-fab{right:auto;left:16px}
-[dir="rtl"] .cart-line,[dir="rtl"] .total{direction:rtl}
-@media(max-width:760px){
- header{padding:0 4%;height:66px}nav{display:none}.logo{font-size:19px}
- .hero-inner{grid-template-columns:1fr;min-height:0}.hero-copy{padding:42px 27px}.hero-art{height:240px}.phone{height:190px;width:105px}
- .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:170px}.mini-phone{height:125px;width:68px}
- .section{margin:45px auto}h2{font-size:30px}footer{padding-bottom:85px}
-}
-</style>
-</head>
+:root{--ink:#292522;--muted:#81776e;--cream:#f7f3ed;--paper:#fffdfa;--sand:#e8dfd2;--accent:#9b7860;--line:#e9e1d7;--dark:#302923}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{height:76px;background:#fffdfa;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}.logo{font: bold 22px Georgia,serif;letter-spacing:3px;white-space:nowrap}.logo small{display:block;font:9px Arial;letter-spacing:5px;text-align:center;margin-top:4px}nav{display:flex;gap:28px;font-size:12px;letter-spacing:1px;text-transform:uppercase}nav a{color:var(--ink);text-decoration:none}.actions{display:flex;gap:8px}.pill{border:1px solid var(--line);background:var(--paper);padding:10px 14px;color:var(--ink);font-size:11px;letter-spacing:1px}
+.hero{max-width:1240px;margin:28px auto;padding:0 22px}.hero-inner{background:#eae2d7;display:grid;grid-template-columns:1.05fr .95fr;min-height:450px;overflow:hidden}.hero-copy{padding:70px 10%;align-self:center}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--accent)}h1{font:clamp(42px,5.5vw,70px) Georgia,serif;line-height:1.03;margin:20px 0;color:var(--ink);font-weight:normal}.hero p{color:#71675e;line-height:1.9;max-width:430px;font-size:14px}.primary,.submit{background:var(--dark);color:white;border:0;padding:15px 24px;margin-top:15px;letter-spacing:1.5px;font-size:11px}.hero-art{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#e0d5c7,#f5f0e8)}.hero-art:after{content:'CASE VIBE';font:italic 36px Georgia,serif;letter-spacing:5px;color:#9b8877;position:absolute;opacity:.14}.hero-shape{width:170px;height:315px;border:7px solid #302923;border-radius:34px;background:linear-gradient(145deg,#f7f1e8,#b99e85);box-shadow:20px 25px 40px #5a4a3830;transform:rotate(9deg);position:relative;z-index:1}.hero-shape:before{content:'';position:absolute;top:10px;left:10px;width:48px;height:48px;border-radius:14px;background:#302923}.section{max-width:1240px;margin:72px auto;padding:0 22px}.section-head{text-align:center;margin-bottom:28px}.section-head span{font-size:10px;letter-spacing:4px;color:var(--accent)}h2{font:38px Georgia,serif;font-weight:normal;margin:12px 0}.filters{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:26px 0}.filters button{background:transparent;border:1px solid #d9cfc2;padding:10px 18px;font-size:11px;letter-spacing:1px;color:var(--ink)}.filters button.active,.filters button:hover{background:var(--dark);color:white;border-color:var(--dark)}.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.product{background:var(--paper);padding:10px 10px 18px;border:1px solid var(--line)}.product-art{height:245px;background:#f1ece5;display:flex;align-items:center;justify-content:center;overflow:hidden}.product-art img{width:100%;height:100%;object-fit:contain}.product-info{padding:15px 5px 0}.product-info small{color:var(--muted);font-size:10px;letter-spacing:1px}.product-info h3{font:20px Georgia,serif;font-weight:normal;margin:8px 0}.product-desc{font-size:12px;line-height:1.6;color:var(--muted);min-height:38px}.price{font-size:14px;font-weight:bold;margin-top:10px}.add{width:100%;margin-top:13px;background:transparent;border:1px solid var(--ink);padding:11px;font-size:10px;letter-spacing:1px}.add:hover{background:var(--dark);color:white}.empty{grid-column:1/-1;text-align:center;padding:50px 20px;background:#fffdfa;border:1px solid var(--line);color:var(--muted);line-height:1.8}.about{background:#eee7dd;padding:60px 20px;text-align:center}.about p{max-width:600px;margin:15px auto;line-height:1.9;color:#71675e;font-size:14px}footer{background:#302923;color:white;padding:38px 6%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px}footer a{color:white}.cart-fab{position:fixed;right:18px;bottom:18px;background:var(--dark);color:white;padding:15px 20px;border:0;z-index:12;box-shadow:0 5px 20px #30292330;font-size:12px;letter-spacing:1px}#count{background:#b99e85;padding:3px 7px;margin-left:6px}.overlay{position:fixed;inset:0;background:#211b16a8;z-index:20;display:none;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{background:var(--paper);width:min(620px,100%);max-height:92vh;overflow:auto;padding:26px;border-radius:2px;box-shadow:0 15px 50px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.modal h2{font-size:29px;margin:0 0 15px}.close{border:0;background:transparent;font-size:27px;color:var(--ink)}.cart-lines{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:15px 0}.cart-line{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;font-size:13px}.remove{border:0;background:none;color:#9a5949;text-decoration:underline;font-size:12px}.total{display:flex;justify-content:space-between;font-weight:bold;padding:9px 0}.totals{margin:10px 0 15px;padding:10px 0;border-bottom:1px solid var(--line)}.totals div{display:flex;justify-content:space-between;padding:5px 0;font-size:13px}form{display:grid;gap:11px}label{font-size:12px;color:var(--muted);display:grid;gap:6px}input,select,textarea{width:100%;padding:12px;border:1px solid #ded5ca;background:white;color:var(--ink);border-radius:0}textarea{min-height:75px;resize:vertical}.small-note{font-size:11px;color:var(--muted);line-height:1.6}.admin-panel{background:#f3eee7;border:1px solid var(--line);padding:18px;margin:12px 0 22px}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.admin-grid .wide{grid-column:1/-1}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{padding:11px 14px;border:1px solid var(--dark);background:var(--dark);color:white;font-size:11px}.admin-actions .secondary{background:transparent;color:var(--dark)}[dir=rtl]{text-align:right}[dir=rtl] header{direction:rtl}[dir=rtl] .hero-copy{text-align:right}[dir=rtl] .cart-fab{right:auto;left:18px}[dir=rtl] .cart-line,[dir=rtl] .total,[dir=rtl] .totals div{direction:rtl}
+@media(max-width:760px){header{padding:0 4%;height:66px}nav{display:none}.logo{font-size:19px}.hero-inner{grid-template-columns:1fr}.hero-copy{padding:43px 28px}.hero-art{height:250px}.hero-shape{height:190px;width:108px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-art{height:175px}.section{margin:48px auto}h2{font-size:31px}footer{padding-bottom:90px}.admin-grid{grid-template-columns:1fr}.admin-grid .wide{grid-column:auto}}
+</style></head>
 <body>
-<header>
- <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
- <nav><a href="#home" data-en="Home" data-fr="Accueil" data-ar="الرئيسية">Accueil</a><a href="#shop" data-en="Shop" data-fr="Boutique" data-ar="المتجر">Boutique</a><a href="#about" data-en="About" data-fr="À propos" data-ar="من نحن">À propos</a></nav>
- <div class="actions"><button class="pill" id="language" type="button">العربية</button></div>
-</header>
-<main id="home">
-<section class="hero"><div class="hero-inner">
- <div class="hero-copy">
-  <div class="eyebrow" data-en="YOUR STYLE. YOUR CASE." data-fr="TON STYLE. TA COQUE." data-ar="أناقتك تبدأ من التفاصيل">TON STYLE. TA COQUE.</div>
-  <h1 data-en="A little detail.<br>A whole new vibe." data-fr="Un petit détail.&lt;br&gt;Une nouvelle allure." data-ar="تفاصيل صغيرة،<br>أناقة مختلفة.">Un petit détail.<br>Une nouvelle allure.</h1>
-  <p data-en="Discover phone cases and accessories chosen to match your everyday style." data-fr="Découvre des coques et accessoires qui reflètent ton style au quotidien." data-ar="اكتشفي تشكيلتنا من كوفرات وإكسسوارات الهاتف، المختارة لتكمّل أناقتك كل يوم.">Découvre des coques et accessoires qui reflètent ton style au quotidien.</p>
-  <button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})" data-en="SHOP THE COLLECTION" data-fr="DÉCOUVRIR LA COLLECTION" data-ar="اكتشفي المجموعة">DÉCOUVRIR LA COLLECTION</button>
- </div><div class="hero-art"><div class="phone"></div></div>
-</div></section>
-<section class="section" id="shop">
- <div class="section-head"><span>CASE VIBE COLLECTION</span><h2 data-en="Find your vibe" data-fr="Trouve ton style" data-ar="اختاري ستايلك">Trouve ton style</h2></div>
- <div class="filters">
-  <button class="active" onclick="filterProducts('all',this)" data-en="All" data-fr="Tout" data-ar="الكل">Tout</button>
-  <button onclick="filterProducts('case',this)" data-en="Phone cases" data-fr="Coques" data-ar="كوفرات">Coques</button>
-  <button onclick="filterProducts('pouch',this)" data-en="Pouches" data-fr="Pochettes" data-ar="بوكيتات">Pochettes</button>
- </div>
- <div class="products" id="products"></div>
-</section>
-<section class="about" id="about">
- <span class="eyebrow">ABOUT CASE VIBE</span>
- <h2 data-en="Style in every detail." data-fr="Le style dans chaque détail." data-ar="الأناقة في كل تفصيلة.">Le style dans chaque détail.</h2>
- <p data-en="Case Vibe is all about expressing your style through the little details. Discover accessories made to add a special touch to your phone." data-fr="Case Vibe te permet d’exprimer ton style jusque dans les petits détails. Découvre des accessoires qui apportent une touche unique à ton téléphone." data-ar="Case Vibe مساحة للتعبير عن ستايلك بالتفاصيل الصغيرة. اكتشفي إكسسوارات تضيف لمسة مميزة لهاتفك.">Case Vibe te permet d’exprimer ton style jusque dans les petits détails. Découvre des accessoires qui apportent une touche unique à ton téléphone.</p>
-</section>
-</main>
-<footer>
- <div class="logo">CASE VIBE<small>B O U T I Q U E</small></div>
- <div data-en="Delivery across Morocco" data-fr="Livraison partout au Maroc" data-ar="التوصيل متوفر لجميع مدن المغرب">Livraison partout au Maroc</div>
- <div>Instagram: @case_vibe26</div>
- <div>© 2026 Case Vibe Boutique</div>
-</footer>
-<button class="cart-fab" onclick="openCart()" data-en="My bag" data-fr="Mon panier" data-ar="سلتي">Mon panier <span id="count">0</span></button>
-
-<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
- <div class="modal">
-  <div class="modal-head"><h2 id="cartTitle" data-en="Your order" data-fr="Votre commande" data-ar="طلبك">Votre commande</h2><button class="close" onclick="closeCart()" aria-label="Close">×</button></div>
-  <div id="cartLines" class="cart-lines"></div>
-  <div class="total"><span data-en="Total" data-fr="Total" data-ar="المجموع">Total</span><span id="cartTotal">0 MAD</span></div>
-  <form id="orderForm">
-   <label><span data-en="Full name" data-fr="Nom complet" data-ar="الاسم الكامل">Nom complet</span><input name="customer" required autocomplete="name"></label>
-   <label><span data-en="Phone number" data-fr="Téléphone" data-ar="رقم الهاتف">Téléphone</span><input name="phone" required type="tel" autocomplete="tel"></label>
-   <label><span data-en="City" data-fr="Ville" data-ar="المدينة">City</span><input name="city" required autocomplete="address-level2"></label>
-   <label><span data-en="Delivery address" data-fr="Adresse de livraison" data-ar="عنوان التوصيل">Adresse de livraison</span><textarea name="address" required autocomplete="street-address"></textarea></label>
-   <label><span data-en="Payment method" data-fr="Mode de paiement" data-ar="طريقة الأداء">Mode de paiement</span>
-    <select name="payment" id="payment" required>
-     <option value="cod" data-en="Cash on delivery" data-fr="Paiement à la livraison" data-ar="الدفع عند الاستلام">Paiement à la livraison</option>
-    </select>
-   </label>
-   <button class="submit" type="submit" data-en="Send order on WhatsApp" data-fr="Commander sur WhatsApp" data-ar="إرسال الطلب عبر واتساب">Send order on WhatsApp</button>
-   <div class="small-note" data-en="Your order details will be sent to CASE VIBE on WhatsApp. No online card payment is collected on this website." data-fr="Les détails de votre commande seront envoyés à CASE VIBE sur WhatsApp. Aucun paiement par carte n’est effectué sur ce site." data-ar="سيتم إرسال تفاصيل طلبك إلى CASE VIBE عبر واتساب. لا تتم معالجة أداء بالبطاقة البنكية داخل هذا الموقع.">Your order details will be sent to CASE VIBE on WhatsApp.</div>
-  </form>
- </div>
-</div>
+<header><div class="logo">CASE VIBE<small>B O U T I Q U E</small></div><nav><a href="#home">Accueil</a><a href="#shop">Boutique</a><a href="#about">À propos</a></nav><div class="actions"><button class="pill" id="language" type="button">العربية</button><button class="pill" id="manageBtn" type="button">GÉRER LES PRODUITS</button></div></header>
+<main id="home"><section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow">TON STYLE. TA COQUE.</div><h1>Un petit détail.<br>Une nouvelle allure.</h1><p>Découvre des coques et accessoires qui reflètent ton style au quotidien.</p><button class="primary" onclick="document.getElementById('shop').scrollIntoView({behavior:'smooth'})">DÉCOUVRIR LA COLLECTION</button></div><div class="hero-art"><div class="hero-shape"></div></div></div></section>
+<section class="section" id="shop"><div class="section-head"><span>CASE VIBE COLLECTION</span><h2>Find your vibe</h2></div><div class="filters"><button class="active" data-filter="all">Tout</button><button data-filter="case">Coques</button><button data-filter="pouch">Pochettes</button></div><div class="products" id="products"></div></section>
+<section class="about" id="about"><span class="eyebrow">ABOUT CASE VIBE</span><h2>Le style dans chaque détail.</h2><p>Case Vibe te permet d’exprimer ton style jusque dans les petits détails. Découvre des accessoires qui apportent une touche unique à ton téléphone.</p></section></main>
+<footer><div class="logo">CASE VIBE<small>B O U T I Q U E</small></div><div>Livraison partout au Maroc</div><div>Instagram: @case_vibe26</div><div>© 2026 Case Vibe Boutique</div></footer>
+<button class="cart-fab" onclick="openCart()">Mon panier <span id="count">0</span></button>
+<div class="overlay" id="cartOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Votre commande</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartLines" class="cart-lines"></div><div class="totals"><div><span>Sous-total</span><span id="cartSubtotal">0 DH</span></div><div><span>Livraison</span><span id="shippingCost">—</span></div><div class="total"><span>Total</span><span id="cartTotal">0 DH</span></div></div><form id="orderForm"><label>Nom complet<input name="customer" required autocomplete="name"></label><label>Téléphone<input name="phone" required type="tel" autocomplete="tel"></label><label>Ville<select name="city" id="city" required><option value="">Choisir une ville</option><option>Agadir</option><option>Casablanca</option><option>Marrakech</option><option>Rabat</option><option>Tanger</option><option>Fès</option><option>Meknès</option><option>Oujda</option><option>Tétouan</option><option>Safi</option><option>Essaouira</option><option>Laâyoune</option><option>Autre ville</option></select></label><label id="otherCityWrap" hidden>Nom de la ville<input name="otherCity" id="otherCity"></label><label>Adresse de livraison<textarea name="address" required autocomplete="street-address"></textarea></label><label>Mode de paiement<select name="payment" required><option value="cod">Paiement à la livraison</option></select></label><button class="submit" type="submit">COMMANDER SUR WHATSAPP</button><div class="small-note">Les détails de votre commande seront envoyés à CASE VIBE sur WhatsApp. Aucun paiement par carte n’est effectué sur ce site.</div></form></div></div>
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Gérer les produits</h2><button class="close" onclick="closeAdmin()">×</button></div><p class="small-note">Ajoute tes produits avec tes propres photos. Les images sont conservées telles quelles, sans modification.</p><form id="productForm"><div class="admin-grid"><label>Nom du produit<input name="name" required placeholder="Ex. Coque Burgundy"></label><label>Modèle du téléphone<input name="model" required placeholder="Ex. iPhone 11 Normal"></label><label>Catégorie<select name="type"><option value="case">Coque</option><option value="pouch">Pochette</option></select></label><label>Prix (DH)<input name="price" type="number" min="1" step="1" required placeholder="69"></label><label class="wide">Description<textarea name="description" placeholder="Tu peux laisser vide : je peux t'aider à rédiger le texte."></textarea></label><label class="wide">Photo du produit<input name="image" type="file" accept="image/*" required></label></div><div class="admin-actions"><button type="submit">AJOUTER LE PRODUIT</button><button type="button" class="secondary" onclick="closeAdmin()">FERMER</button></div></form><p class="small-note" style="margin-top:15px">Important : cette version enregistre les produits dans le navigateur utilisé (localStorage). Pour que les ajouts soient visibles par tous les clients et sur tous les appareils, il faudra connecter une base de données et protéger l'accès administrateur.</p></div></div>
 <script>
-const WHATSAPP_NUMBER="212718657462";
-const products=[
- {id:1,type:"case",name:"Pinterest Case",model:"iPhone 13",price:69},
- {id:2,type:"case",name:"Elegant Case",model:"iPhone 14",price:69},
- {id:3,type:"pouch",name:"Classic Pouch",model:"Universal",price:69},
- {id:4,type:"pouch",name:"Mirror Pouch",model:"Universal",price:69}
-];
-let cart=[],lang="fr";
-const t=(fr,ar)=>lang==="ar"?ar:fr;
-function money(n){return `${n} MAD`}
-function render(list=products){
- document.getElementById("products").innerHTML=list.map(p=>`
- <article class="product"><div class="product-art ${p.type}"><div class="mini-phone"></div></div>
- <div class="product-info"><small>${p.model}</small><h3>${p.name}</h3><div class="price">${money(p.price)}</div>
- <button class="add" onclick="addToCart(${p.id})">${t("AJOUTER AU PANIER","أضيفي إلى السلة")}</button></div></article>`).join("");
-}
-function addToCart(id){cart.push(products.find(p=>p.id===id));document.getElementById("count").textContent=cart.length}
-function filterProducts(type,btn){
- const citySelect=document.getElementById("city");
- citySelect.options[0].text=lang==="ar"?"اختاري المدينة":"Choisir une ville";
- citySelect.options[citySelect.options.length-1].text=lang==="ar"?"مدينة أخرى":"Autre ville";
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");
- render(type==="all"?products:products.filter(p=>p.type===type));
-}
-function openCart(){drawCart();document.getElementById("cartOverlay").classList.add("open")}
-function closeCart(){document.getElementById("cartOverlay").classList.remove("open")}
-function drawCart(){
- const box=document.getElementById("cartLines");
- if(!cart.length){box.textContent=t("Votre panier est vide.","السلة فارغة.");}
- else{box.innerHTML=cart.map((p,i)=>`<div class="cart-line"><span>${p.name} — ${p.model} — ${money(p.price)}</span><button class="remove" onclick="removeItem(${i})">${t("Supprimer","حذف")}</button></div>`).join("")}
- const subtotal=cart.reduce((s,p)=>s+p.price,0);
- const city=document.getElementById("city").value;
- const shipping=city==="Casablanca"||city==="Agadir"?20:(city?35:0);
- document.getElementById("cartSubtotal").textContent=money(subtotal);
- document.getElementById("shippingCost").textContent=city?money(shipping):"—";
- document.getElementById("cartTotal").textContent=money(subtotal+shipping);
-}
-document.getElementById("city").addEventListener("change",drawCart);
-function removeItem(i){cart.splice(i,1);document.getElementById("count").textContent=cart.length;drawCart()}
-document.getElementById("orderForm").addEventListener("submit",e=>{
- e.preventDefault();
- if(!cart.length){alert(t("Votre panier est vide. Ajoutez d’abord un produit.","السلة فارغة. أضيفي منتجاً أولاً."));return}
- const f=new FormData(e.target);
- const lines=cart.map(p=>`- ${p.name} / ${p.model} / ${money(p.price)}`).join("\n");
- const subtotal=cart.reduce((s,p)=>s+p.price,0);
- const city=f.get("city");
- const shipping=city==="Casablanca"||city==="Agadir"?20:35;
- const total=subtotal+shipping;
- const payment=t("Paiement à la livraison","الدفع عند الاستلام");
- const msg=[
-  t("Bonjour CASE VIBE, je souhaite passer cette commande :","سلام CASE VIBE، بغيت نأكد هاد الطلب:"),
-  lines,
-  `${t("Sous-total","المجموع الفرعي")}: ${money(subtotal)}`,
-  `${t("Livraison","التوصيل")}: ${money(shipping)}`,
-  `${t("Total","المجموع")}: ${money(total)}`,
-  `${t("Nom","الاسم")}: ${f.get("customer")}`,
-  `${t("Téléphone","الهاتف")}: ${f.get("phone")}`,
-  `${t("Ville","المدينة")}: ${f.get("city")}`,
-  `${t("Adresse","العنوان")}: ${f.get("address")}`,
-  `${t("Paiement","الأداء")}: ${payment}`
- ].join("\n");
- window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank","noopener");
-});
-document.getElementById("language").addEventListener("click",()=>{
- lang=lang==="fr"?"ar":"fr";
- document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
- document.getElementById("language").textContent=lang==="fr"?"العربية":"Français";
- document.querySelectorAll("[data-en]").forEach(el=>{if(el.dataset[lang])el.innerHTML=el.dataset[lang]});
- const citySelect=document.getElementById("city");
- citySelect.options[0].text=lang==="ar"?"اختاري المدينة":"Choisir une ville";
- citySelect.options[citySelect.options.length-1].text=lang==="ar"?"مدينة أخرى":"Autre ville";
- document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
- document.querySelector(".filters button").classList.add("active");
- render();drawCart();
-});
-document.getElementById("cartOverlay").addEventListener("click",e=>{if(e.target.id==="cartOverlay")closeCart()});
-render();
-</script>
-</body>
-</html>
+const WHATSAPP_NUMBER='212718657462';
+const STORAGE_KEY='casevibe_products_v1';
+let products=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');let cart=[];let currentFilter='all';
+const $=id=>document.getElementById(id);const money=n=>`${Number(n).toFixed(0)} DH`;
+function saveProducts(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products));}
+function renderProducts(){const list=currentFilter==='all'?products:products.filter(p=>p.type===currentFilter);$('products').innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-art"><img src="${p.image}" alt="${escapeHTML(p.name)}"></div><div class="product-info"><small>${escapeHTML(p.model)}</small><h3>${escapeHTML(p.name)}</h3><p class="product-desc">${escapeHTML(p.description||'Une jolie touche de style pour ton téléphone.')}</p><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart('${p.id}')">AJOUTER AU PANIER</button></div></article>`).join(''):'<div class="empty">Aucun produit pour le moment.<br>Ouvre « Gérer les produits » pour ajouter tes articles et tes photos.</div>';}
+function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;cart.push(p);$('count').textContent=cart.length;}
+function shippingFor(city){return city==='Agadir'||city==='Casablanca'?20:(city?35:0);}
+function openCart(){drawCart();$('cartOverlay').classList.add('open')}function closeCart(){$('cartOverlay').classList.remove('open')}
+function drawCart(){const box=$('cartLines');box.innerHTML=cart.length?cart.map((p,i)=>`<div class="cart-line"><span>${escapeHTML(p.name)} — ${escapeHTML(p.model)} — ${money(p.price)}</span><button class="remove" onclick="removeItem(${i})">Supprimer</button></div>`).join(''):'Votre panier est vide.';const subtotal=cart.reduce((s,p)=>s+Number(p.price),0);const city=$('city').value;const shipping=shippingFor(city);$('cartSubtotal').textContent=money(subtotal);$('shippingCost').textContent=city?money(shipping):'Choisir une ville';$('cartTotal').textContent=money(subtotal+shipping);}
+function removeItem(i){cart.splice(i,1);$('count').textContent=cart.length;drawCart();}
+function openAdmin(){$('adminOverlay').classList.add('open')}function closeAdmin(){$('adminOverlay').classList.remove('open')}
+document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));renderProducts();}));
+$('manageBtn').addEventListener('click',openAdmin);$('city').addEventListener('change',()=>{const other=$('city').value==='Autre ville';$('otherCityWrap').hidden=!other;$('otherCity').required=other;drawCart();});
+$('productForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const file=f.get('image');if(!file||!file.size)return;const reader=new FileReader();reader.onload=()=>{products.push({id:crypto.randomUUID(),name:f.get('name').trim(),model:f.get('model').trim(),type:f.get('type'),price:Number(f.get('price')),description:f.get('description').trim(),image:reader.result});saveProducts();renderProducts();e.target.reset();closeAdmin();};reader.readAsDataURL(file);});
+$('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!cart.length){alert('السلة فارغة. أضيفي منتجاً أولاً.');return}const f=new FormData(e.target);const selectedCity=f.get('city');const city=selectedCity==='Autre ville'?f.get('otherCity'):selectedCity;const subtotal=cart.reduce((s,p)=>s+Number(p.price),0);const shipping=shippingFor(city);const total=subtotal+shipping;const lines=cart.map(p=>`- ${p.name} / ${p.model} / ${money(p.price)}`).join('\n');const msg=['Bonjour CASE VIBE, je souhaite passer cette commande :',lines,`Sous-total : ${money(subtotal)}`,`Livraison : ${money(shipping)}`,`Total : ${money(total)}`,`Nom : ${f.get('customer')}`,`Téléphone : ${f.get('phone')}`,`Ville : ${city}`,`Adresse : ${f.get('address')}`,'Paiement : à la livraison'].join('\n');window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');});
+$('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))closeCart()});$('adminOverlay').addEventListener('click',e=>{if(e.target===$('adminOverlay'))closeAdmin()});
+$('language').addEventListener('click',()=>{const ar=document.documentElement.lang!=='ar';document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';$('language').textContent=ar?'Français':'العربية';});
+renderProducts();
+</script></body></html>
