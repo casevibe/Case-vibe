@@ -19,16 +19,59 @@ header{height:76px;background:#fffdfa;display:flex;align-items:center;justify-co
 <footer><div class="logo">CASE VIBE<small>B O U T I Q U E</small></div><div>Livraison partout au Maroc</div><div>Instagram: @case_vibe26</div><div>© 2026 Case Vibe Boutique</div></footer>
 <button class="cart-fab" onclick="openCart()">Mon panier <span id="count">0</span></button>
 <div class="overlay" id="cartOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Votre commande</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartLines" class="cart-lines"></div><div class="totals"><div><span>Sous-total</span><span id="cartSubtotal">0 DH</span></div><div><span>Livraison</span><span id="shippingCost">—</span></div><div class="total"><span>Total</span><span id="cartTotal">0 DH</span></div></div><form id="orderForm"><label>Nom complet<input name="customer" required autocomplete="name"></label><label>Téléphone<input name="phone" required type="tel" autocomplete="tel"></label><label>Ville<select name="city" id="city" required><option value="">Choisir une ville</option><option>Agadir</option><option>Casablanca</option><option>Marrakech</option><option>Rabat</option><option>Tanger</option><option>Fès</option><option>Meknès</option><option>Oujda</option><option>Tétouan</option><option>Safi</option><option>Essaouira</option><option>Laâyoune</option><option>Autre ville</option></select></label><label id="otherCityWrap" hidden>Nom de la ville<input name="otherCity" id="otherCity"></label><label>Adresse de livraison<textarea name="address" required autocomplete="street-address"></textarea></label><label>Mode de paiement<select name="payment" required><option value="cod">Paiement à la livraison</option></select></label><button class="submit" type="submit">COMMANDER SUR WHATSAPP</button><div class="small-note">Les détails de votre commande seront envoyés à CASE VIBE sur WhatsApp. Aucun paiement par carte n’est effectué sur ce site.</div></form></div></div>
-<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Gérer les produits</h2><button class="close" onclick="closeAdmin()">×</button></div><p class="small-note">Ajoute tes produits avec tes propres photos. Les images sont conservées telles quelles, sans modification.</p><form id="productForm"><div class="admin-grid"><label>Nom du produit<input name="name" required placeholder="Ex. Coque Burgundy"></label><div class="wide"><label>Modèles du téléphone (choisis un ou plusieurs)</label><div class="model-options" id="modelOptions"></div></div><label>Catégorie<select name="type"><option value="case">Coque</option><option value="accessory">Accessoires</option></select></label><label>Prix (DH)<input name="price" type="number" min="1" step="1" required placeholder="69"></label><label class="wide">Description<textarea name="description" placeholder="Tu peux laisser vide : je peux t'aider à rédiger le texte."></textarea></label><label class="wide">Photos du produit (plusieurs possibles)<input name="images" type="file" accept="image/*" multiple></label></div><div class="admin-actions"><button type="submit" id="saveProductBtn">AJOUTER LE PRODUIT</button><button type="button" class="secondary" id="cancelEditBtn" onclick="resetProductForm()" hidden>ANNULER MODIFICATION</button><button type="button" class="secondary" onclick="closeAdmin()">FERMER</button></div></form><h3 style="font:22px Georgia,serif">Produits enregistrés</h3><div class="admin-list" id="adminProductList"></div><p class="small-note" style="margin-top:15px">Important : cette version enregistre les produits dans le navigateur utilisé (localStorage). Pour que les ajouts soient visibles par tous les clients et sur tous les appareils, il faudra connecter une base de données et protéger l'accès administrateur.</p></div></div>
+<div class="overlay" id="adminOverlay" role="dialog" aria-modal="true"><div class="modal"><div class="modal-head"><h2>Gérer les produits</h2><button class="close" onclick="closeAdmin()">×</button></div><p class="small-note">Ajoute tes produits avec tes propres photos. Les images sont conservées telles quelles, sans modification.</p><form id="productForm"><div class="admin-grid"><label>Nom du produit<input name="name" required placeholder="Ex. Coque Burgundy"></label><div class="wide"><label>Modèles du téléphone (choisis un ou plusieurs)</label><div class="model-options" id="modelOptions"></div></div><label>Catégorie<select name="type"><option value="case">Coque</option><option value="accessory">Accessoires</option></select></label><label>Prix (DH)<input name="price" type="number" min="1" step="1" required placeholder="69"></label><label class="wide">Description<textarea name="description" placeholder="Tu peux laisser vide : je peux t'aider à rédiger le texte."></textarea></label><label class="wide">Photos du produit (plusieurs possibles)<input name="images" type="file" accept="image/*" multiple></label></div><div class="admin-actions"><button type="submit" id="saveProductBtn">AJOUTER LE PRODUIT</button><button type="button" class="secondary" id="cancelEditBtn" onclick="resetProductForm()" hidden>ANNULER MODIFICATION</button><button type="button" class="secondary" onclick="closeAdmin()">FERMER</button></div></form><h3 style="font:22px Georgia,serif">Produits enregistrés</h3><div class="admin-list" id="adminProductList"></div><p class="small-note" style="margin-top:15px">Les produits sont enregistrés dans le stockage du navigateur (IndexedDB). Pour synchroniser les ajouts entre plusieurs appareils et les rendre visibles à tous les clients, il faudra connecter une base de données en ligne et protéger l'accès administrateur.</p></div></div>
 <script>
 const WHATSAPP_NUMBER='212718657462';
 const STORAGE_KEY='casevibe_products_v1';
-let products=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').map(p=>({...p,models:Array.isArray(p.models)?p.models:(p.model?[p.model]:[]),images:Array.isArray(p.images)?p.images:(p.image?[p.image]:[])}));let cart=[];let currentFilter='all';let editingId=null;
+const DB_NAME='casevibe_catalog_db',DB_VERSION=1,DB_STORE='catalog';
+let products=[];let cart=[];let currentFilter='all';let editingId=null;let dbPromise=null;
+function openProductsDB(){
+  if(dbPromise)return dbPromise;
+  dbPromise=new Promise((resolve,reject)=>{
+    if(!('indexedDB' in window)){reject(new Error('IndexedDB indisponible'));return;}
+    const req=indexedDB.open(DB_NAME,DB_VERSION);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(DB_STORE))db.createObjectStore(DB_STORE);};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error||new Error('Ouverture IndexedDB impossible'));
+  });
+  return dbPromise;
+}
+function idbGetProducts(){
+  return openProductsDB().then(db=>new Promise((resolve,reject)=>{
+    const tx=db.transaction(DB_STORE,'readonly'),req=tx.objectStore(DB_STORE).get('products');
+    req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error);
+  }));
+}
+function idbSaveProducts(list){
+  return openProductsDB().then(db=>new Promise((resolve,reject)=>{
+    const tx=db.transaction(DB_STORE,'readwrite');
+    tx.objectStore(DB_STORE).put(list,'products');
+    tx.oncomplete=()=>resolve(true);tx.onerror=()=>reject(tx.error||new Error('Écriture impossible'));tx.onabort=()=>reject(tx.error||new Error('Écriture annulée'));
+  }));
+}
+function normalizeProducts(list){
+  return (Array.isArray(list)?list:[]).map(p=>({...p,models:Array.isArray(p.models)?p.models:(p.model?[p.model]:[]),images:Array.isArray(p.images)?p.images:(p.image?[p.image]:[])}));
+}
+async function loadProducts(){
+  try{
+    const saved=await idbGetProducts();
+    if(saved!==null){products=normalizeProducts(saved);return;}
+    let legacy=[];
+    try{legacy=normalizeProducts(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));}catch(e){console.warn('Ancien stockage local illisible',e);}
+    products=legacy;
+    await idbSaveProducts(products);
+    try{localStorage.removeItem(STORAGE_KEY);}catch(e){}
+  }catch(err){
+    console.error('Chargement catalogue impossible:',err);
+    try{products=normalizeProducts(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]'));}catch(e){products=[];}
+    alert("Le stockage moderne du navigateur est indisponible. Les produits existants sont affichés si possible, mais l'ajout ne sera pas fiable sur ce navigateur.");
+  }
+}
 const MODELS=['iPhone 7','iPhone 7 Plus','iPhone 8','iPhone 8 Plus','iPhone X','iPhone XR','iPhone XS','iPhone XS Max','iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12','iPhone 12 mini','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13','iPhone 13 mini','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone 17 Pro','iPhone 17 Pro Max'];
 const $=id=>document.getElementById(id);const money=n=>`${Number(n).toFixed(0)} DH`;
-function saveProducts(){
-  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(products));return true;}
-  catch(err){console.error('Storage error:',err);alert("Espace de stockage du navigateur insuffisant. Réduis le nombre ou la taille des photos, puis réessaie. Les produits déjà enregistrés sont conservés.");return false;}
+async function saveProducts(){
+  try{await idbSaveProducts(products);return true;}
+  catch(err){console.error('IndexedDB storage error:',err);alert("Impossible d'enregistrer le catalogue dans le navigateur. Vérifie l'espace disponible et réessaie. Les produits déjà enregistrés n'ont pas été supprimés.");return false;}
 }
 function compressProductImage(file){
   return new Promise((resolve,reject)=>{
@@ -52,7 +95,7 @@ function removeItem(i){cart.splice(i,1);$('count').textContent=cart.length;drawC
 function openAdmin(){renderAdminList();$('adminOverlay').classList.add('open')}function closeAdmin(){$('adminOverlay').classList.remove('open')}
 function resetProductForm(){editingId=null;$('productForm').reset();renderModelOptions();$('saveProductBtn').textContent='AJOUTER LE PRODUIT';$('cancelEditBtn').hidden=true;}
 function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;editingId=id;const f=$('productForm');f.elements.name.value=p.name;f.elements.price.value=p.price;f.elements.description.value=p.description||'';f.elements.type.value=p.type;renderModelOptions(p.models);$('saveProductBtn').textContent='ENREGISTRER LES MODIFICATIONS';$('cancelEditBtn').hidden=false;}
-function deleteProduct(id){if(!confirm('Supprimer ce produit ?'))return;products=products.filter(p=>p.id!==id);saveProducts();renderProducts();renderAdminList();if(editingId===id)resetProductForm();}
+async function deleteProduct(id){if(!confirm('Supprimer ce produit ?'))return;const previous=products.slice();products=products.filter(p=>p.id!==id);if(!(await saveProducts())){products=previous;return;}renderProducts();renderAdminList();if(editingId===id)resetProductForm();}
 renderModelOptions();
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));renderProducts();}));
 $('manageBtn').addEventListener('click',openAdmin);$('city').addEventListener('change',()=>{const other=$('city').value==='Autre ville';$('otherCityWrap').hidden=!other;$('otherCity').required=other;drawCart();});
@@ -69,7 +112,7 @@ $('productForm').addEventListener('submit',async e=>{
     const images=files.length?await Promise.all(files.map(compressProductImage)):(existing?.images||[]);
     const item={id:editingId||((window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())),name:String(f.get('name')).trim(),models,type:f.get('type'),price:Number(f.get('price')),description:String(f.get('description')||'').trim(),images};
     if(existing)products=products.map(p=>p.id===editingId?item:p);else products.push(item);
-    if(!saveProducts()){products=oldProducts;return;}
+    if(!(await saveProducts())){products=oldProducts;return;}
     renderProducts();renderAdminList();resetProductForm();alert(existing?'Produit modifié avec succès.':'Produit ajouté avec succès.');
   }catch(err){products=oldProducts;console.error(err);alert("Impossible d'enregistrer les photos. Essaie avec des images JPG/PNG moins volumineuses.");}
   finally{btn.disabled=false;if(btn.isConnected&&btn.textContent==='ENREGISTREMENT...')btn.textContent=oldLabel;}
@@ -77,4 +120,4 @@ $('productForm').addEventListener('submit',async e=>{
 $('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!cart.length){alert('السلة فارغة. أضيفي منتجاً أولاً.');return}const f=new FormData(e.target);const selectedCity=f.get('city');const city=selectedCity==='Autre ville'?f.get('otherCity'):selectedCity;const subtotal=cart.reduce((s,p)=>s+Number(p.price),0);const shipping=shippingFor(city);const total=subtotal+shipping;const lines=cart.map(p=>`- ${p.name} / ${p.models.join(', ')} / ${money(p.price)}`).join('\n');const msg=['Bonjour CASE VIBE, je souhaite passer cette commande :',lines,`Sous-total : ${money(subtotal)}`,`Livraison : ${money(shipping)}`,`Total : ${money(total)}`,`Nom : ${f.get('customer')}`,`Téléphone : ${f.get('phone')}`,`Ville : ${city}`,`Adresse : ${f.get('address')}`,'Paiement : à la livraison'].join('\n');window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');});
 $('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))closeCart()});$('adminOverlay').addEventListener('click',e=>{if(e.target===$('adminOverlay'))closeAdmin()});
 $('language').addEventListener('click',()=>{const ar=document.documentElement.lang!=='ar';document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';$('language').textContent=ar?'Français':'العربية';});
-renderProducts();</script></body></html>
+loadProducts().then(()=>{renderProducts();renderAdminList();});</script></body></html>
