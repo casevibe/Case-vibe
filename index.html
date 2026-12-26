@@ -26,7 +26,20 @@ const STORAGE_KEY='casevibe_products_v1';
 let products=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]').map(p=>({...p,models:Array.isArray(p.models)?p.models:(p.model?[p.model]:[]),images:Array.isArray(p.images)?p.images:(p.image?[p.image]:[])}));let cart=[];let currentFilter='all';let editingId=null;
 const MODELS=['iPhone 7','iPhone 7 Plus','iPhone 8','iPhone 8 Plus','iPhone X','iPhone XR','iPhone XS','iPhone XS Max','iPhone 11','iPhone 11 Pro','iPhone 11 Pro Max','iPhone 12','iPhone 12 mini','iPhone 12 Pro','iPhone 12 Pro Max','iPhone 13','iPhone 13 mini','iPhone 13 Pro','iPhone 13 Pro Max','iPhone 14','iPhone 14 Plus','iPhone 14 Pro','iPhone 14 Pro Max','iPhone 15','iPhone 15 Plus','iPhone 15 Pro','iPhone 15 Pro Max','iPhone 16','iPhone 16 Plus','iPhone 16 Pro','iPhone 16 Pro Max','iPhone 17','iPhone 17 Pro','iPhone 17 Pro Max'];
 const $=id=>document.getElementById(id);const money=n=>`${Number(n).toFixed(0)} DH`;
-function saveProducts(){localStorage.setItem(STORAGE_KEY,JSON.stringify(products));}
+function saveProducts(){
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(products));return true;}
+  catch(err){console.error('Storage error:',err);alert("Espace de stockage du navigateur insuffisant. Réduis le nombre ou la taille des photos, puis réessaie. Les produits déjà enregistrés sont conservés.");return false;}
+}
+function compressProductImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=()=>reject(new Error('Lecture photo impossible.'));
+    reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Format photo non pris en charge.'));
+      img.onload=()=>{const max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',0.76));};img.src=reader.result;};reader.readAsDataURL(file);
+  });
+}
 function renderModelOptions(selected=[]){$('modelOptions').innerHTML=MODELS.map(m=>`<label><input type="checkbox" name="models" value="${m}" ${selected.includes(m)?'checked':''}>${m}</label>`).join('');}
 function renderProducts(){const chosen=currentFilter==='all'?products:products.filter(p=>p.type===currentFilter);const groups={};chosen.forEach(p=>(p.models.length?p.models:['Autres']).forEach(m=>(groups[m]??=[]).push(p)));$('products').innerHTML=Object.keys(groups).length?Object.entries(groups).map(([model,items])=>`<section class="model-group"><h3>${escapeHTML(model)}</h3><div class="products">${items.map(p=>`<article class="product"><div class="product-art"><img src="${p.images[0]||''}" alt="${escapeHTML(p.name)}"></div>${p.images.length>1?`<div class="product-thumbs">${p.images.slice(1).map(im=>`<img src="${im}" alt="${escapeHTML(p.name)}">`).join('')}</div>`:''}<div class="product-info"><small>${escapeHTML(p.type==='case'?'Coque':'Accessoires')}</small><h3>${escapeHTML(p.name)}</h3><p class="product-desc">${escapeHTML(p.description||'Une jolie touche de style pour ton téléphone.')}</p><div class="price">${money(p.price)}</div><button class="add" onclick="addToCart('${p.id}')">AJOUTER AU PANIER</button></div></article>`).join('')}</div></section>`).join(''):'<div class="empty">Aucun produit pour le moment.<br>Ouvre « Gérer les produits » pour ajouter tes articles et tes photos.</div>';}
 function escapeHTML(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
@@ -43,7 +56,24 @@ function deleteProduct(id){if(!confirm('Supprimer ce produit ?'))return;products
 renderModelOptions();
 document.querySelectorAll('.filters button').forEach(b=>b.addEventListener('click',()=>{currentFilter=b.dataset.filter;document.querySelectorAll('.filters button').forEach(x=>x.classList.toggle('active',x===b));renderProducts();}));
 $('manageBtn').addEventListener('click',openAdmin);$('city').addEventListener('change',()=>{const other=$('city').value==='Autre ville';$('otherCityWrap').hidden=!other;$('otherCity').required=other;drawCart();});
-$('productForm').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);const models=[...document.querySelectorAll('input[name="models"]:checked')].map(x=>x.value);if(!models.length){alert('اختاري موديل هاتف واحد على الأقل');return;}const files=[...f.getAll('images')].filter(x=>x&&x.size);const existing=editingId?products.find(p=>p.id===editingId):null;if(!existing&&!files.length){alert('زيدي صورة واحدة على الأقل');return;}Promise.all(files.map(file=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(file);}))).then(images=>{const item={id:editingId||crypto.randomUUID(),name:f.get('name').trim(),models,type:f.get('type'),price:Number(f.get('price')),description:f.get('description').trim(),images:files.length?images:(existing?.images||[])};if(existing)products=products.map(p=>p.id===editingId?item:p);else products.push(item);saveProducts();renderProducts();renderAdminList();resetProductForm();});});
+$('productForm').addEventListener('submit',async e=>{
+  e.preventDefault();const btn=$('saveProductBtn');if(btn.disabled)return;
+  const f=new FormData(e.target);const models=[...document.querySelectorAll('input[name="models"]:checked')].map(x=>x.value);
+  if(!models.length){alert('Choisis au moins un modèle de téléphone.');return;}
+  const files=[...f.getAll('images')].filter(x=>x instanceof File&&x.size>0);
+  const existing=editingId?products.find(p=>p.id===editingId):null;
+  if(!existing&&!files.length){alert('Ajoute au moins une photo du produit.');return;}
+  if(!String(f.get('name')||'').trim()||!Number(f.get('price'))){alert('Complète le nom et le prix du produit.');return;}
+  btn.disabled=true;const oldProducts=products.slice();const oldLabel=btn.textContent;btn.textContent='ENREGISTREMENT...';
+  try{
+    const images=files.length?await Promise.all(files.map(compressProductImage)):(existing?.images||[]);
+    const item={id:editingId||((window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Date.now())),name:String(f.get('name')).trim(),models,type:f.get('type'),price:Number(f.get('price')),description:String(f.get('description')||'').trim(),images};
+    if(existing)products=products.map(p=>p.id===editingId?item:p);else products.push(item);
+    if(!saveProducts()){products=oldProducts;return;}
+    renderProducts();renderAdminList();resetProductForm();alert(existing?'Produit modifié avec succès.':'Produit ajouté avec succès.');
+  }catch(err){products=oldProducts;console.error(err);alert("Impossible d'enregistrer les photos. Essaie avec des images JPG/PNG moins volumineuses.");}
+  finally{btn.disabled=false;if(btn.isConnected&&btn.textContent==='ENREGISTREMENT...')btn.textContent=oldLabel;}
+});
 $('orderForm').addEventListener('submit',e=>{e.preventDefault();if(!cart.length){alert('السلة فارغة. أضيفي منتجاً أولاً.');return}const f=new FormData(e.target);const selectedCity=f.get('city');const city=selectedCity==='Autre ville'?f.get('otherCity'):selectedCity;const subtotal=cart.reduce((s,p)=>s+Number(p.price),0);const shipping=shippingFor(city);const total=subtotal+shipping;const lines=cart.map(p=>`- ${p.name} / ${p.models.join(', ')} / ${money(p.price)}`).join('\n');const msg=['Bonjour CASE VIBE, je souhaite passer cette commande :',lines,`Sous-total : ${money(subtotal)}`,`Livraison : ${money(shipping)}`,`Total : ${money(total)}`,`Nom : ${f.get('customer')}`,`Téléphone : ${f.get('phone')}`,`Ville : ${city}`,`Adresse : ${f.get('address')}`,'Paiement : à la livraison'].join('\n');window.open('https://wa.me/'+WHATSAPP_NUMBER+'?text='+encodeURIComponent(msg),'_blank','noopener');});
 $('cartOverlay').addEventListener('click',e=>{if(e.target===$('cartOverlay'))closeCart()});$('adminOverlay').addEventListener('click',e=>{if(e.target===$('adminOverlay'))closeAdmin()});
 $('language').addEventListener('click',()=>{const ar=document.documentElement.lang!=='ar';document.documentElement.lang=ar?'ar':'fr';document.documentElement.dir=ar?'rtl':'ltr';$('language').textContent=ar?'Français':'العربية';});
